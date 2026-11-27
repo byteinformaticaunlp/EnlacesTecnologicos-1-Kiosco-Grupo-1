@@ -36,9 +36,8 @@ public class Venta {
     @JoinColumn(name = "metodo_de_pago_id")
     private MetodoDePago metodo;
 
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name="detalle_venta_id")
-    private List<DetalleVenta> detalleVenta;
+    @OneToMany(mappedBy = "venta",cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<DetalleVenta> detalleVenta = new LinkedList<>();
 
     public Venta(Usuario usuario,String fecha,int caja,double total,MetodoDePago metodo,List<DetalleVenta> detalles) {
         this.usuario = usuario;
@@ -47,5 +46,10 @@ public class Venta {
         this.total = total;
         this.metodo = metodo;
         this.detalleVenta = new LinkedList<>(detalles);
+    }
+
+    public void agregarDetalle(DetalleVenta detalle) {
+        this.detalleVenta.add(detalle);
+        detalle.setVenta(this);
     }
 }

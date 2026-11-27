@@ -24,7 +24,7 @@ public class Proveedor {
     private String telefono;
 
     @OneToMany(mappedBy="proveedor")
-    private List<Producto> productos;
+    private List<Producto> productos = new LinkedList<>();
 
     public Proveedor(String nombre, String direccion,String telefono,List<Producto> productos) {
         this.nombre = nombre;

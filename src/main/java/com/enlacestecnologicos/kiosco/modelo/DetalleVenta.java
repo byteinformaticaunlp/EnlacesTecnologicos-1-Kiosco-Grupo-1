@@ -14,6 +14,7 @@ import java.util.List;
 @Table(name="detalles_venta")
 @Setter
 @Getter
+@NoArgsConstructor
 public class DetalleVenta {
 
     @Id
@@ -22,32 +23,27 @@ public class DetalleVenta {
 
     private int cantidad;
 
-    @OneToMany
-    @JoinColumn(name="producto_id")
-    private List<Producto> productos;
+    private double precioUnitario;// Se podría sacar el precio directo de Producto, pero si más adelante
+                                  // se cambia el precio, también se va cambiar acá y no debe pasar
 
-    @OneToOne
-    @JoinColumn(name="venta_id")
+    @ManyToOne
+    @JoinColumn(name="producto_id", nullable = false)
+    private Producto producto;
+
+    @ManyToOne
+    @JoinColumn(name="venta_id", nullable = false)
     private Venta venta;
 
-    public DetalleVenta(){
-        this.productos = new LinkedList<Producto>();
-    }
-
-    public DetalleVenta(List<Producto> productos) {
-        this.productos = new LinkedList<Producto>(productos);
-        this.cantidad = this.productos.size();
-    }
-
-    public DetalleVenta(List<Producto> productos,Venta venta) {
-        this.productos = new LinkedList<Producto>(productos);
-        this.cantidad = this.productos.size();
+    public DetalleVenta(Venta venta) {
         this.venta = venta;
     }
 
-    public void agregarProducto(Producto producto) {
-        this.productos.add(producto);
-        this.cantidad += 1;
+    public DetalleVenta(Producto producto, int cantidad, Venta venta) {
+        this.producto = producto;
+        this.cantidad = cantidad;
+        this.precioUnitario = producto.getPrecio();
+        this.venta = venta;
     }
+
 
 }
