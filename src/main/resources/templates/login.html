@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="https://www.thymeleaf.org">
 
 <head>
     <meta charset="utf-8">
@@ -19,11 +19,8 @@
                 <p class="subtitulo">Elegí tu usuario e ingresá tu PIN</p>
             </header>
 
-            <div class="usuarios" role="group" aria-label="Usuarios">
-                <button type="button" class="usuario" data-usuario="david" aria-pressed="false">David</button>
-                <button type="button" class="usuario" data-usuario="clara" aria-pressed="false">Clara</button>
-                <button type="button" class="usuario" data-usuario="alann" aria-pressed="false">Alann</button>
-                <button type="button" class="usuario" data-usuario="leandro" aria-pressed="false">Leandro</button>
+            <div class="usuarios" role="group" aria-label="Usuarios" th:each="nombre : ${nombres}">
+                <button type="button" class="usuario" data-usuario="david" aria-pressed="false" th:text="${nombre}"></button>
             </div>
 
             <div class="pin" id="pin" role="img" aria-label="PIN ingresado">
