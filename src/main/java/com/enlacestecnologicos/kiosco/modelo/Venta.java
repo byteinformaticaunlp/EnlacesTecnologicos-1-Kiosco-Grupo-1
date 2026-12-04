@@ -26,10 +26,12 @@ public class Venta {
     @JoinColumn(name="usuario_id")
     private Usuario usuario; // Este lo haces para saber quien realizo la venta, podemos usar la caja
                              // directamente
+    @Column(nullable = false)
     private LocalDateTime fecha;
 
+    @Column(nullable = false)
     private int caja; // con este calcular por turno cuanto va
-    private double total;
+    private double total = 0;
 
     @ManyToOne
     @JoinColumn(name = "metodo_de_pago_id")

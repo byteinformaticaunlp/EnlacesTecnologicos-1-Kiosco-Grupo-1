@@ -17,7 +17,9 @@ public class Ticket {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
 
+    @Column(nullable = false)
     private LocalDateTime fechaYHora;
+    @Column(nullable = false)
     private double total;
 
     @ManyToOne

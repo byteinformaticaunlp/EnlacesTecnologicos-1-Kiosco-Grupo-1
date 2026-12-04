@@ -18,7 +18,9 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
 
+    @Column(nullable = false)
     private String nombre;
+    @Column(nullable = false)
     private String password;
 
     @ManyToOne

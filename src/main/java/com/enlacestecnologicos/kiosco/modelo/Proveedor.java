@@ -19,6 +19,7 @@ public class Proveedor {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
 
+    @Column(nullable = false)
     private String nombre;
     private String direccion;
     private String telefono;

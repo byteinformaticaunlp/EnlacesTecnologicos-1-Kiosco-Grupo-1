@@ -18,6 +18,7 @@ public class Rol {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
 
+    @Column(nullable = false)
     private String rol;
 
     public Rol(String rol) {

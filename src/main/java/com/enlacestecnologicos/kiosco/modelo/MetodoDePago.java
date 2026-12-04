@@ -18,6 +18,7 @@ public class MetodoDePago {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
 
+    @Column(nullable = false)
     private String metodo;
 
     public MetodoDePago(String metodo){

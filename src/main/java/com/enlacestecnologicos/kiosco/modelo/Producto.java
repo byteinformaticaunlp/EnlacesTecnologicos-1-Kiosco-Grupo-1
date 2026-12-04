@@ -16,11 +16,13 @@ public class Producto {
     @GeneratedValue(strategy= GenerationType.AUTO)
     private int id;
 
+    @Column(nullable = false, unique = true)
     private String codigoDeBarra;
+    @Column(nullable = false)
     private String nombre;
     private double costo;
-    private int stock;
-    private int stockMinimo;
+    private int stock = 0;
+    private int stockMinimo = 1;
     private double precio;
 
     @ManyToOne

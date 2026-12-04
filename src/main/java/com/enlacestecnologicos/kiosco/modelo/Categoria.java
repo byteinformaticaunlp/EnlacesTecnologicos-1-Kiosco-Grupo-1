@@ -18,6 +18,7 @@ public class Categoria {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
 
+    @Column(nullable=false)
     private String nombre;
 
 
