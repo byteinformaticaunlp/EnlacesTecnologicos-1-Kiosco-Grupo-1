@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface MarcaRepository extends JpaRepository<Marca,Long> {
+public interface MarcaRepository extends JpaRepository<Marca,Integer> {
 
     public List<Marca> findByNombre(String nombre);
 }

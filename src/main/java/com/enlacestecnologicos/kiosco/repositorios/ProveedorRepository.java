@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
-public interface ProveedorRepository extends JpaRepository<Proveedor,Long> {
+public interface ProveedorRepository extends JpaRepository<Proveedor,Integer> {
 
     public List<Proveedor> findByNombre(String nombre);
 }
