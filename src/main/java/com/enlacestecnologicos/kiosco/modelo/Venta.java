@@ -1,5 +1,6 @@
 package com.enlacestecnologicos.kiosco.modelo;
 
+import java.time.LocalDateTime;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -8,7 +9,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.format.annotation.DateTimeFormat;
 
 @Entity
 @Table(name="ventas")
@@ -26,8 +26,7 @@ public class Venta {
     @JoinColumn(name="usuario_id")
     private Usuario usuario; // Este lo haces para saber quien realizo la venta, podemos usar la caja
                              // directamente
-    @DateTimeFormat
-    private String fecha;
+    private LocalDateTime fecha;
 
     private int caja; // con este calcular por turno cuanto va
     private double total;
@@ -39,7 +38,7 @@ public class Venta {
     @OneToMany(mappedBy = "venta",cascade = CascadeType.ALL, orphanRemoval = true)
     private List<DetalleVenta> detalleVenta = new LinkedList<>();
 
-    public Venta(Usuario usuario,String fecha,int caja,double total,MetodoDePago metodo,List<DetalleVenta> detalles) {
+    public Venta(Usuario usuario,LocalDateTime fecha,int caja,double total,MetodoDePago metodo,List<DetalleVenta> detalles) {
         this.usuario = usuario;
         this.fecha = fecha;
         this.caja = caja;
