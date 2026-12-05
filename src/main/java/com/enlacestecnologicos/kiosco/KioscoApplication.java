@@ -187,11 +187,11 @@ public class KioscoApplication {
 
 			// 6. ROLES
 			Rol administrador = rolRepository.save(
-					new Rol("administrador"));
+					new Rol("Administrador"));
 
 			rolRepository.saveAll(List.of(
-					new Rol("repositor"),
-					new Rol("cajero")
+					new Rol("Repositor"),
+					new Rol("Cajero")
 			));
 
 			// 7. USUARIO ADMINISTRADOR

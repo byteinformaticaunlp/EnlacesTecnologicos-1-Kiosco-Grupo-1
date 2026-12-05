@@ -18,4 +18,16 @@ public class UsuarioService {
     public List<Usuario> listarUsuario() {
         return usuarioRepository.findAll();
     }
+
+    public Usuario autenticar(String nombre, String pin) {
+        List<Usuario> usuariosNombre = usuarioRepository.findByNombre(nombre);
+
+        if (!usuariosNombre.isEmpty()) {
+            for (Usuario u : usuariosNombre) {
+                if (u.getPassword().equals(pin)) return u;
+            }
+        }
+
+        return null;
+    }
 }

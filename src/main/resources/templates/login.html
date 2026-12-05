@@ -10,6 +10,12 @@
 </head>
 
 <body>
+
+    <form id="form-login" method="post" th:action="@{/login}" hidden>
+        <input type="hidden" name="nombre" id="campo-nombre">
+        <input type="hidden" name="pin" id="campo-pin">
+    </form>
+
     <main class="escena">
 
         <!-- Pantalla 1: ingreso -->
@@ -19,15 +25,15 @@
                 <p class="subtitulo">Elegí tu usuario e ingresá tu PIN</p>
             </header>
 
-            <div class="usuarios" role="group" aria-label="Usuarios" th:each="nombre : ${nombres}">
-                <button type="button" class="usuario" th:data-usuario="${nombre}" aria-pressed="false" th:text="${nombre}"></button>
+            <div class="usuarios" role="group" aria-label="Usuarios">
+                <button th:each="nombre : ${nombres}" type="button" class="usuario" th:data-usuario="${nombre}" aria-pressed="false" th:text="${nombre}"></button>
             </div>
 
             <div class="pin" id="pin" role="img" aria-label="PIN ingresado">
                 <span class="pin__lugar"></span><span class="pin__lugar"></span>
                 <span class="pin__lugar"></span><span class="pin__lugar"></span>
             </div>
-            <p class="mensaje" id="mensaje" aria-live="polite"></p>
+            <p class="mensaje" id="mensaje" aria-live="polite" th:text="${error}" th:classAppend="${error != null}? 'error':''"></p>
 
             <div class="teclado" id="teclado">
                 <button type="button" class="tecla" data-tecla="1" aria-label="1"><span>1</span></button>
@@ -43,17 +49,6 @@
             </div>
 
             <button type="button" class="enlace" id="borrar">Borrar</button>
-        </section>
-
-        <!-- Pantalla 2: elegir modo (solo los roles que tiene el usuario) -->
-        <section id="pantalla-modos" class="tarjeta" aria-labelledby="saludo" hidden>
-            <header class="cabecera">
-                <h2 id="saludo" class="titulo titulo--chico">Hola</h2>
-                <p class="subtitulo">¿Con qué modo querés trabajar?</p>
-            </header>
-            <div class="modos" id="modos"></div>
-            <p class="mensaje" id="estado-modo" aria-live="polite"></p>
-            <button type="button" class="enlace" id="volver">Cambiar de usuario</button>
         </section>
 
     </main>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050806">
+    <title>Almacén la byteada · Ingreso</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+
+<body>
+<main class="escena">
+
+    <!-- Pantalla 2: elegir modo (solo los roles que tiene el usuario) -->
+    <section id="pantalla-modos" class="tarjeta" aria-labelledby="saludo">
+        <header class="cabecera">
+            <h2 id="saludo" class="titulo titulo--chico">Hola</h2>
+            <p class="subtitulo">¿Con qué modo querés trabajar?</p>
+        </header>
+        <div class="modos" id="modos">
+            <button th:each="rol : ${roles}" th:class="${rol == Administrador}? 'modo modo--admin' : 'modo'" th:text="${rol}"></button>
+        </div>
+        <p class="mensaje" id="estado-modo" aria-live="polite"></p>
+        <a th:href="@{/login}" class="enlace" id="volver">Cambiar de usuario</a>
+    </section>
+
+</main>
+</body>
+
+</html>
