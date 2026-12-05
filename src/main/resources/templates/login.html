@@ -20,7 +20,7 @@
             </header>
 
             <div class="usuarios" role="group" aria-label="Usuarios" th:each="nombre : ${nombres}">
-                <button type="button" class="usuario" data-usuario="david" aria-pressed="false" th:text="${nombre}"></button>
+                <button type="button" class="usuario" th:data-usuario="${nombre}" aria-pressed="false" th:text="${nombre}"></button>
             </div>
 
             <div class="pin" id="pin" role="img" aria-label="PIN ingresado">

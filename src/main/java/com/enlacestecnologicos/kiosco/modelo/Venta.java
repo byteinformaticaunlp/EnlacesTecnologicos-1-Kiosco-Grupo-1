@@ -19,7 +19,7 @@ import lombok.Setter;
 public class Venta {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "clase_gen")
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
 
     @ManyToOne
@@ -46,7 +46,7 @@ public class Venta {
         this.caja = caja;
         this.total = total;
         this.metodo = metodo;
-        this.detalleVenta = new LinkedList<>(detalles);
+        this.detalleVenta.addAll(detalles);
     }
 
     public void agregarDetalle(DetalleVenta detalle) {

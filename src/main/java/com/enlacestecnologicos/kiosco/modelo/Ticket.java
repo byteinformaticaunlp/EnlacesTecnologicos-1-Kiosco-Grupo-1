@@ -26,7 +26,7 @@ public class Ticket {
     @JoinColumn(name="venta_id")
     private Venta venta;
 
-    public Ticket(LocalDateTime fecha,double total,String hora,Venta venta) {
+    public Ticket(LocalDateTime fecha,double total,Venta venta) {
         this.fechaYHora = fecha;
         this.total= total;
         this.venta = venta;
