@@ -1,6 +1,7 @@
 package com.enlacestecnologicos.kiosco.servicios;
 
 import com.enlacestecnologicos.kiosco.modelo.Usuario;
+import com.enlacestecnologicos.kiosco.repositorios.RolRepository;
 import com.enlacestecnologicos.kiosco.repositorios.UsuarioRepository;
 import org.springframework.stereotype.Service;
 
@@ -10,9 +11,11 @@ import java.util.List;
 public class UsuarioService {
 
     private UsuarioRepository usuarioRepository;
+    private RolRepository rolRepository;
 
-    public UsuarioService(UsuarioRepository usuarioRepository) {
+    public UsuarioService(UsuarioRepository usuarioRepository,  RolRepository rolRepository) {
         this.usuarioRepository = usuarioRepository;
+        this.rolRepository = rolRepository;
     }
 
     public List<Usuario> listarUsuario() {
@@ -29,5 +32,9 @@ public class UsuarioService {
         }
 
         return null;
+    }
+
+    public void registrarUsuario(String nombre, String pin, String rol) {
+        usuarioRepository.save(new Usuario(nombre,pin,rolRepository.findByRol(rol)));
     }
 }
